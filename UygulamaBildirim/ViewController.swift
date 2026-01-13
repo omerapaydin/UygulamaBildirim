@@ -6,14 +6,62 @@
 //
 
 import UIKit
+import UserNotifications
 
 class ViewController: UIViewController {
+    
+    var izinKontrol: Bool = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view.
+        
+        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { (granted, error) in
+            
+            self.izinKontrol = granted
+            
+            if granted {
+                print("İzin verildi")
+            }else {
+                print("İzin verilmemiştir")
+            }
+            
+        }
+        
+        
     }
 
+    @IBAction func bildirim(_ sender: Any) {
+        
+        
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            
+            if settings.authorizationStatus == .authorized {
 
+                let icerik = UNMutableNotificationContent()
+                icerik.title = "Başlık"
+                icerik.subtitle = "Alt Başlık"
+                icerik.body = "İçerik"
+                icerik.badge = 1
+                icerik.sound = .default
+
+                let tetikleme = UNTimeIntervalNotificationTrigger(
+                    timeInterval: 5,
+                    repeats: false
+                )
+
+                let istek = UNNotificationRequest(
+                    identifier: "BildirimOlusturma",
+                    content: icerik,
+                    trigger: tetikleme
+                )
+
+                UNUserNotificationCenter.current().add(istek)
+
+            } else {
+                print("Bildirim izni yok")
+            }
+        }
+    }
+    
 }
 
