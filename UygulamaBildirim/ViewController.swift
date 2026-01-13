@@ -43,11 +43,17 @@ class ViewController: UIViewController {
                 icerik.body = "İçerik"
                 icerik.badge = 1
                 icerik.sound = .default
-
-                let tetikleme = UNTimeIntervalNotificationTrigger(
-                    timeInterval: 5,
-                    repeats: false
-                )
+                    
+            //Bildirim Süresi
+                
+             //   let tetikleme = UNTimeIntervalNotificationTrigger(     timeInterval: 5, repeats: false)
+                
+                
+                var date = DateComponents()
+                date.minute = 30
+                date.second = 8
+                
+                let tetikleme = UNCalendarNotificationTrigger(dateMatching: date, repeats: true)
 
                 let istek = UNNotificationRequest(
                     identifier: "BildirimOlusturma",
